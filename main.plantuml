@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+actor Грузчик as gruz
+actor Водитель as auto
+actor Кладовщик as clad
+actor "Начальник смены" as boss 
+
+actor "Администратор системы" as Admin
+actor "Логист" as logist
+
+
+rectangle Склад {
+    usecase "Закупка товара" as buy
+    usecase "Разгрузка товара" as raz
+    usecase "Приемка товара" as allow
+    usecase "Транспортировка по складу" as transpw
+    usecase "Перевозка товара" as transp
+    usecase "Отправка товара со склада" as send
+    usecase "Ведение электронного учета" as elupd
+    usecase "Управление учетными записями" as logins
+}
+
+
+logist-->buy
+gruz-->raz
+auto-->allow
+boss-->allow
+gruz-->transpw
+clad-->transpw
+auto-->transp
+logist-->send
+clad-->elupd
+Admin-->logins
+
+
+@enduml

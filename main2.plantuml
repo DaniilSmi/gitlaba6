@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+actor Гость as guest
+actor "Администратор отеля" as adm
+actor Горничная as maid
+actor "Менеджер" as manager 
+
+actor "Администратор системы" as Admin
+
+
+rectangle Отель {
+    usecase "Поиск номера" as search
+    usecase "Бронирование номера" as bron
+    usecase "Оплата брони" as pay
+    usecase "отмена брони" as cancel
+    usecase "Заселение гостя" as zasel
+    usecase "Выселение гостя" as visel
+    usecase "уборка номера" as clean
+    usecase "Изменение цен" as price
+    usecase "Управление учетными записями" as logins
+}
+
+
+guest-->search
+guest-->bron
+guest-->pay
+guest-->cancel
+adm-->bron
+adm-->zasel
+adm-->visel
+maid-->clean
+manager-->price
+Admin-->logins
+
+
+@enduml
